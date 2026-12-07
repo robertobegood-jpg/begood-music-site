@@ -188,6 +188,7 @@ const APPS = [
     ],
     atualizar: "O programa avisa sozinho quando sai uma versão nova. É só baixar o instalador novo e instalar por cima.",
     dica: "A primeira separação demora um pouco mais, porque o separador é preparado uma única vez.",
+    comoOuvir: "Quando a separação terminar, clique em <strong>Ouvir faixas</strong>. Clique em <strong>Tocar</strong> para ouvir tudo junto. Use <strong>Solo</strong> para isolar um instrumento ou <strong>Mudo</strong> para silenciá-lo. Cada faixa tem seu próprio volume, e o controle geral ajusta a mistura inteira. Para ouvir uma separação antiga, clique em <strong>Abrir faixas…</strong> e escolha a pasta.",
     faq: [
       ["Como separar a voz e os instrumentos de uma música no PC?", "Instale o Begood Split, arraste a música para a janela, escolha 6 faixas (voz, guitarra, baixo, bateria, piano e outros) ou 4 faixas e clique em Separar. Cada música vira uma pasta com um arquivo para cada instrumento."],
       ["Precisa de internet ou de Python?", "Não. A separação é feita no próprio computador, sem internet, e o programa já vem com tudo que precisa. A internet só é usada para avisar quando sai uma versão nova."],
@@ -641,7 +642,8 @@ ${secaoDestaques}
   <div class="wrap">
     ${rotulo(++n, "Como instalar")}
     ${passos(x.instalar)}
-    ${x.pc ? "" : marcasCelular()}
+    ${x.pc ? "" : marcasCelular()}${x.comoOuvir ? `
+    <p class="muted revela" style="margin-top:24px;max-width:46em"><strong style="color:var(--ink);font-weight:500">Como ouvir as faixas</strong><br>${x.comoOuvir}</p>` : ""}
     <p class="muted revela" style="margin-top:24px;max-width:46em"><strong style="color:var(--ink);font-weight:500">Atualizações:</strong> ${x.atualizar}${x.dica ? `<br><strong style="color:var(--ink);font-weight:500">Dica:</strong> ${x.dica}` : ""}</p>
   </div>
 </section>
