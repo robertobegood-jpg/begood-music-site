@@ -197,6 +197,46 @@ const APPS = [
       ["Por que o Windows mostra um aviso ao instalar?", "Porque o programa não tem assinatura digital paga. Clique em Mais informações › Executar assim mesmo. O código é aberto e pode ser conferido no GitHub."],
       ["Funciona em qual Windows?", "Windows 10 ou 11, de 64 bits, com uns 4 GB de memória livre e cerca de 1 GB de disco."]
     ]
+  },
+  {
+    slug: "faixalivre",
+    classe: "app-faixalivre",
+    nome: "FaixaLivre",
+    curto: "FaixaLivre",
+    pc: true,
+    portatil: true,
+    repo: `${GH}/FaixaLivre`,
+    icone: "faixalivre-icone",
+    formatoIcone: "png",
+    categoria: "Player de música para PC",
+    titulo: "Sua biblioteca de <em>música</em> no Windows.",
+    seo: "FaixaLivre, player de música local e editor de tags para Windows",
+    resumo: "Ouça e organize sua coleção de músicas no Windows. Edite tags de uma faixa ou de um álbum inteiro, busque letras e exporte playlists.",
+    card: "Player de música local com busca de tags e letras, edição por álbum e exportação de playlists.",
+    tags: ["Windows", "Tags em lote", "Playlists"],
+    funcoes: [
+      ["Biblioteca local", ["Carregue a coleção pelo índice salvo ao abrir o app."]],
+      ["Tags e letras", ["Edite as tags de uma faixa ou de um álbum inteiro.", "Busque sugestões de tags no MusicBrainz e revise antes de salvar. Busque letras no LRCLIB."]],
+      ["Exportar playlists", ["Copie músicas ou playlists existentes para uma pasta ou pendrive, com os arquivos organizados.", "Para usar um celular, escolha um destino que o Windows abra como pasta ou copie a pasta exportada pelo Explorador."]],
+      ["Atualizações", ["O FaixaLivre procura novas versões automaticamente. Você também pode conferir em Configurações."]]
+    ],
+    privacidade: [
+      "A reprodução e a organização da biblioteca acontecem no computador.",
+      "A busca online consulta os dados da faixa no MusicBrainz ou no LRCLIB. A verificação de versões consulta o GitHub."
+    ],
+    requisitos: [["Sistema", "Windows 10 ou 11, 64 bits"]],
+    creditos: ["O código do FaixaLivre segue a licença <strong>GPL-3.0</strong>. Os avisos de licença acompanham os downloads."],
+    instalar: [
+      ["Instalador", "Baixe o arquivo .exe e siga as etapas para instalar no seu usuário."],
+      ["Versão portátil", "Baixe o ZIP, extraia a pasta inteira e abra FaixaLivre.exe. Escolha uma pasta com permissão de escrita para guardar as configurações."],
+      ["Adicione suas músicas", "Escolha uma pasta de músicas para indexar. Na próxima abertura, a biblioteca carrega pelo índice salvo."]
+    ],
+    atualizar: "Se houver uma versão nova, use o instalador mais recente ou baixe o ZIP atualizado e mantenha a pasta <code>profile</code> da sua cópia portátil.",
+    faq: [
+      ["Como editar as tags de um álbum inteiro?", "Abra um álbum da biblioteca local e use a edição de tags do álbum. Você pode preencher os campos manualmente ou buscar sugestões online e revisar antes de salvar."],
+      ["Posso usar o FaixaLivre sem instalar?", "Sim. Extraia o ZIP em uma pasta com permissão de escrita e abra FaixaLivre.exe. O perfil fica na pasta da versão portátil."],
+      ["Como exportar uma playlist para pendrive?", "Abra uma playlist local com arquivos disponíveis, escolha a opção de exportar e selecione o pendrive como destino."]
+    ]
   }
 ];
 
@@ -205,9 +245,9 @@ const FAQ_GERAL = [
   ["É seguro instalar um APK fora da Play Store?", "Sim, desde que venha de uma fonte confiável. Os APKs dos apps Begood são gerados e assinados automaticamente a partir do código aberto, publicado no GitHub, onde qualquer pessoa pode conferir o que o app faz."],
   ["Por que o Android mostra um aviso ao instalar?", "O aviso aparece para qualquer app que não veio da Play Store. Basta permitir “instalar apps desconhecidos” para o navegador ou o gerenciador de arquivos. Se o Play Protect avisar, toque em Mais detalhes › Instalar mesmo assim."],
   ["Os apps são mesmo grátis?", "São. Não têm anúncios, compras dentro do app nem assinatura. Quem quiser pode apoiar com um cafezinho por Pix."],
-  ["Como atualizar para uma versão nova?", "Baixe o APK da versão nova e instale por cima: os dados continuam. Para ser avisado sozinho, use o Obtainium, um app gratuito que acompanha as versões no GitHub."],
+  ["Como atualizar para uma versão nova?", "No Android, use o Obtainium para acompanhar as versões publicadas no GitHub. No Windows, o Begood Split e o FaixaLivre avisam quando há uma versão nova."],
   ["Funciona em qual versão do Android?", "Android 8.0 ou mais novo, em celulares de qualquer marca."],
-  ["Tem programa para computador?", "Tem. O Begood Split, para Windows 10 e 11 (64 bits), separa músicas em voz, guitarra, baixo, bateria, piano e outros, no próprio PC e sem internet. As faixas também abrem no Begood Studio do celular."]
+  ["Tem programa para computador?", "Tem. O Begood Split, para Windows 10 e 11 (64 bits), separa músicas em voz, guitarra, baixo, bateria, piano e outros, no próprio PC e sem internet. As faixas também abrem no Begood Studio do celular. O FaixaLivre é um player de música local para Windows com edição de tags e exportação de playlists."]
 ];
 
 // ---------- utilidades ----------
@@ -290,7 +330,7 @@ function rodape(pref) {
     </div>
   </div>
 </footer>
-<script src="${pref}assets/js/site.js" defer></script>
+<script src="${pref}assets/js/site.js?v=2" defer></script>
 <script src="${pref}assets/js/campo.js" defer></script>
 </body>
 </html>
@@ -359,7 +399,7 @@ function home() {
   const pref = "";
   const cards = APPS.map((x) => `    <article class="app-card ${x.classe} revela">
       <div class="app-card-topo">
-        <img class="app-icone" src="assets/img/${x.icone}.svg" width="64" height="64" alt="">
+        <img class="app-icone" src="assets/img/${x.icone}.${x.formatoIcone || "svg"}" width="64" height="64" alt="">
         <span class="versao" data-repo="${x.repo}" data-campo="versao">···</span>
       </div>
       <p class="hud" style="margin:0;flex:none"><span class="dot"></span>${x.categoria}</p>
@@ -368,7 +408,7 @@ function home() {
       <div class="tags">${x.tags.map((t) => `<span class="tag">${t}</span>`).join("")}</div>
       <div class="acoes">
         <a class="btn" href="${link(pref, x.slug + "/")}">Detalhes</a>
-        <a class="btn btn-solido" href="https://github.com/${x.repo}/releases/latest" data-repo="${x.repo}" data-campo="baixar" rel="noopener">${I.baixar}${x.botao || "APK"}</a>
+        ${x.portatil ? `<a class="btn btn-solido" href="${link(pref, x.slug + "/")}#baixar">${I.baixar}Downloads</a>` : `<a class="btn btn-solido" href="https://github.com/${x.repo}/releases/latest" data-repo="${x.repo}" data-campo="baixar" rel="noopener">${I.baixar}${x.botao || "APK"}</a>`}
       </div>
     </article>`).join("\n");
   // Card "Novos apps": só aparece enquanto houver menos de três apps.
@@ -390,7 +430,7 @@ function home() {
     author: { "@type": "Person", name: AUTOR }
   };
 
-  return `${cabeca({ titulo: "Begood Music: player de música, afinador, metrônomo e separador de instrumentos grátis", descricao: "Apps gratuitos, sem anúncios e de código aberto para quem ama música: Begood Music Player (player offline com letras e equalizador), Begood Studio (afinador, metrônomo, player de estudo e separador de instrumentos) para Android e Begood Split (separador de instrumentos para Windows).", pref, canonico: "/", imagem: "og.png", dados: [site, dadosFaq(FAQ_GERAL)] })}
+  return `${cabeca({ titulo: "Begood Music: player de música, afinador, metrônomo e separador de instrumentos grátis", descricao: "Apps gratuitos, sem anúncios e de código aberto para quem ama música: Begood Music Player (player offline com letras e equalizador), Begood Studio (afinador, metrônomo, player de estudo e separador de instrumentos) para Android e Begood Split (separador de instrumentos para Windows) e FaixaLivre (player local e editor de tags para Windows).", pref, canonico: "/", imagem: "og.png", dados: [site, dadosFaq(FAQ_GERAL)] })}
 <body class="app-bmp">
 ${topo(pref, "apps")}
 <main id="conteudo">
@@ -434,7 +474,7 @@ ${breve}
       ["Pronto", "Abra o app. Para atualizar, instale a versão nova por cima: os dados continuam salvos."]
     ])}
     ${marcasCelular()}
-    <p class="muted revela" style="margin-top:24px;max-width:46em"><strong style="color:var(--ink);font-weight:500">No computador:</strong> o Begood Split é um programa para Windows, com instalador próprio. Veja o passo a passo na <a href="${link(pref, "split/#instalar")}">página do Begood Split</a>.</p>
+    <p class="muted revela" style="margin-top:24px;max-width:46em"><strong style="color:var(--ink);font-weight:500">No computador:</strong> veja como instalar o <a href="${link(pref, "split/")}#instalar">Begood Split</a> ou baixar o <a href="${link(pref, "faixalivre/")}#baixar">FaixaLivre</a> para Windows.</p>
   </div>
 </section>
 
@@ -444,7 +484,7 @@ ${breve}
     <div class="duas">
       <div class="revela">
         <h2 class="display display-md secao-titulo">Sempre na <em>última</em> versão.</h2>
-        <p class="lead">Use o <a href="https://github.com/ImranR98/Obtainium" rel="noopener">Obtainium</a>, um app gratuito e de código aberto que acompanha as versões no GitHub e avisa quando sai uma nova.</p>
+        <p class="lead">No Android, use o <a href="https://github.com/ImranR98/Obtainium" rel="noopener">Obtainium</a>, um app gratuito e de código aberto que acompanha as versões no GitHub e avisa quando sai uma nova. No Windows, o Begood Split e o FaixaLivre verificam novas versões no próprio programa.</p>
       </div>
       <ul class="lista-simples revela">
         <li>Instale o <strong>Obtainium</strong> e abra a página do app que quiser aqui no site.</li>
@@ -600,7 +640,7 @@ ${topo(pref, "")}
     <a class="voltar hud" href="${link(pref, "")}">${I.voltar}Todos os apps</a>
     <div class="app-hero">
       <div>
-        <img class="app-icone app-icone-lg" src="${pref}assets/img/${x.icone}.svg" width="96" height="96" alt="Ícone do ${x.nome}">
+        <img class="app-icone app-icone-lg" src="${pref}assets/img/${x.icone}.${x.formatoIcone || "svg"}" width="96" height="96" alt="Ícone do ${x.nome}">
         <p class="hud"><span class="dot"></span>${x.nome} · ${x.categoria}</p>
         <h1 class="display display-lg" style="font-size:clamp(40px,7.5vw,80px)">${x.titulo}</h1>
         <p class="lead">${x.resumo}</p>
@@ -608,12 +648,13 @@ ${topo(pref, "")}
       <div class="baixar marcas" id="baixar">${cantos}
         <div class="baixar-linha"><span class="hud">Versão</span><span data-repo="${x.repo}" data-campo="versao">···</span></div>
         <div class="baixar-linha"><span class="hud">Publicada</span><span data-repo="${x.repo}" data-campo="data">···</span></div>
-        <div class="baixar-linha"><span class="hud">Tamanho</span><span data-repo="${x.repo}" data-campo="tamanho">···</span></div>
+        <div class="baixar-linha"><span class="hud">${x.portatil ? "Tamanho do instalador" : "Tamanho"}</span><span data-repo="${x.repo}" data-campo="tamanho">···</span></div>
         <div class="baixar-linha"><span class="hud">Licença</span><span>GPL-3.0</span></div>
-${x.pc ? `        <a class="btn btn-solido btn-largo" href="https://github.com/${x.repo}/releases/latest" data-repo="${x.repo}" data-campo="baixar" rel="noopener">${I.baixar}<span data-rotulo="Baixar para Windows">Baixar para Windows</span></a>
-        <a class="btn btn-largo" href="https://github.com/${x.repo}" rel="noopener">${I.github}Código no GitHub</a>
+${x.pc ? `        <a class="btn btn-solido btn-largo" href="https://github.com/${x.repo}/releases/latest" data-repo="${x.repo}" data-campo="baixar" rel="noopener">${I.baixar}<span data-rotulo="${x.portatil ? "Baixar instalador" : "Baixar para Windows"}">${x.portatil ? "Baixar instalador" : "Baixar para Windows"}</span></a>
+${x.portatil ? `        <a class="btn btn-largo" href="https://github.com/${x.repo}/releases/latest" data-repo="${x.repo}" data-campo="portatil" rel="noopener">${I.baixar}<span data-rotulo="Baixar portátil (ZIP)">Baixar portátil (ZIP)</span></a>
+` : ""}        <a class="btn btn-largo" href="https://github.com/${x.repo}" rel="noopener">${I.github}Código no GitHub</a>
         <p class="hud aviso-req">Windows 10 ou 11 · 64 bits · Grátis</p>
-        <p class="muted" style="font-size:14px;margin:12px 0 0">Instalador de cerca de 200 MB, sem senha de administrador. Se o Windows avisar, clique em <strong>Mais informações › Executar assim mesmo</strong>.</p>`
+        <p class="muted" style="font-size:14px;margin:12px 0 0">${x.portatil ? "O instalador cria atalhos. A versão portátil abre da pasta extraída." : "Instalador de cerca de 200 MB, sem senha de administrador. Se o Windows avisar, clique em <strong>Mais informações › Executar assim mesmo</strong>."}</p>`
   : `        <a class="btn btn-solido btn-largo" href="https://github.com/${x.repo}/releases/latest" data-repo="${x.repo}" data-campo="baixar" rel="noopener">${I.baixar}<span data-rotulo="Baixar APK">Baixar APK</span></a>
         <a class="btn btn-largo" href="obtainium://add/https://github.com/${x.repo}">Adicionar ao Obtainium</a>
         <p class="hud aviso-req">Android 8.0 ou superior · Grátis</p>
@@ -629,11 +670,11 @@ ${secaoTelas}
 <section class="secao">
   <div class="wrap">
     ${rotulo(++n, "Funções")}
-    <div class="funcoes-com-maquete">
+    <div${x.maquete ? ' class="funcoes-com-maquete"' : ""}>
       <div class="funcoes">
 ${x.funcoes.map(([t, itens], i) => `        <div class="funcao revela"><span class="hud">${num(i + 1)}</span><h3 class="heading">${t}</h3><ul>${itens.map((it) => `<li>${it}</li>`).join("")}</ul></div>`).join("\n")}
       </div>
-      <div class="revela maquete-lado">${maqueteLateral(x)}</div>
+${x.maquete ? `      <div class="revela maquete-lado">${maqueteLateral(x)}</div>` : ""}
     </div>
   </div>
 </section>
@@ -642,7 +683,7 @@ ${secaoDestaques}
   <div class="wrap">
     ${rotulo(++n, "Como instalar")}
     ${passos(x.instalar)}
-    ${x.pc ? "" : marcasCelular()}${x.comoOuvir ? `
+${x.pc ? "" : "    " + marcasCelular()}${x.comoOuvir ? `
     <p class="muted revela" style="margin-top:24px;max-width:46em"><strong style="color:var(--ink);font-weight:500">Como ouvir as faixas</strong><br>${x.comoOuvir}</p>` : ""}
     <p class="muted revela" style="margin-top:24px;max-width:46em"><strong style="color:var(--ink);font-weight:500">Atualizações:</strong> ${x.atualizar}${x.dica ? `<br><strong style="color:var(--ink);font-weight:500">Dica:</strong> ${x.dica}` : ""}</p>
   </div>
@@ -696,7 +737,7 @@ ${x.creditos.map((c) => `          <li>${c}</li>`).join("\n")}
 ${x.permissoes.map(([p, d]) => `            <tr><td>${p}</td><td>${d}</td></tr>`).join("\n")}
           </tbody>
         </table>`}
-        <p class="muted" style="font-size:14px;margin-top:20px">Código aberto: dá para conferir tudo isso no <a href="https://github.com/${x.repo}" rel="noopener">repositório no GitHub</a>. Dúvidas ou problemas: <a href="https://github.com/${x.repo}/issues" rel="noopener">abra uma issue</a>.</p>
+        <p class="muted" style="font-size:14px;margin-top:20px">Código aberto: dá para conferir tudo isso no <a href="https://github.com/${x.repo}" rel="noopener">repositório no GitHub</a>${x.portatil ? "." : `. Dúvidas ou problemas: <a href="https://github.com/${x.repo}/issues" rel="noopener">abra uma issue</a>.`}</p>
       </div>
     </div>
   </div>

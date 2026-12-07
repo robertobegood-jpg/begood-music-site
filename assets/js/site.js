@@ -1,4 +1,4 @@
-/* Comportamento do site: versão ao vivo do GitHub, link direto do APK,
+/* Comportamento do site: versão ao vivo do GitHub, links diretos dos arquivos,
    novidades da versão, copiar o Pix e revelar ao rolar. */
 (function () {
   "use strict";
@@ -88,7 +88,7 @@
   function tamanho(b) { return b ? (b / 1048576).toFixed(1).replace(".", ",") + " MB" : ""; }
 
   function buscar(repo) {
-    var chave = "rel:" + repo;
+    var chave = "rel:v2:" + repo;
     try {
       var c = JSON.parse(sessionStorage.getItem(chave) || "null");
       if (c && Date.now() - c.t < 10 * 60 * 1000) return Promise.resolve(c.d);
@@ -96,15 +96,18 @@
     return fetch("https://api.github.com/repos/" + repo + "/releases/latest", { headers: { Accept: "application/vnd.github+json" } })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (d) {
-        // Arquivo para baixar: APK (Android) ou instalador .exe (Windows).
-        var apk = (d.assets || []).filter(function (a) { return /\.(apk|exe)$/i.test(a.name); })[0];
+        var arquivos = d.assets || [];
+        var principal = arquivos.find(function (a) { return /setup\.exe$/i.test(a.name); }) ||
+          arquivos.find(function (a) { return /\.(apk|exe)$/i.test(a.name); });
+        var portatil = arquivos.find(function (a) { return /portatil\.zip$/i.test(a.name); });
         var info = {
           versao: d.tag_name || d.name || "",
           data: d.published_at,
           notas: d.body || "",
           url: d.html_url,
-          apk: apk ? apk.browser_download_url : null,
-          tamanho: apk ? apk.size : 0
+          baixar: principal ? principal.browser_download_url : null,
+          portatil: portatil ? portatil.browser_download_url : null,
+          tamanho: principal ? principal.size : 0
         };
         try { sessionStorage.setItem(chave, JSON.stringify({ t: Date.now(), d: info })); } catch (e) {}
         return info;
@@ -124,8 +127,8 @@
         if (campo === "versao" && info.versao) { el.textContent = info.versao; el.classList.add("ok"); }
         else if (campo === "data" && info.data) el.textContent = data(info.data);
         else if (campo === "tamanho" && info.tamanho) el.textContent = tamanho(info.tamanho);
-        else if (campo === "baixar" && info.apk) {
-          el.href = info.apk;
+        else if ((campo === "baixar" || campo === "portatil") && info[campo]) {
+          el.href = info[campo];
           el.setAttribute("download", "");
           var rot = el.querySelector("[data-rotulo]");
           if (rot && info.versao) rot.textContent = (rot.getAttribute("data-rotulo") || "Baixar APK") + " " + info.versao;

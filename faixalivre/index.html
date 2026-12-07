@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FaixaLivre, player de música local e editor de tags para Windows | Begood Music</title>
+<meta name="description" content="Ouça e organize sua coleção de músicas no Windows. Edite tags de uma faixa ou de um álbum inteiro, busque letras e exporte playlists.">
+<meta name="author" content="Roberto Santos da Silva">
+<meta name="theme-color" content="#14161c">
+<link rel="canonical" href="https://begoodmusic.vercel.app/faixalivre/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Begood Music">
+<meta property="og:title" content="FaixaLivre, player de música local e editor de tags para Windows | Begood Music">
+<meta property="og:description" content="Ouça e organize sua coleção de músicas no Windows. Edite tags de uma faixa ou de um álbum inteiro, busque letras e exporte playlists.">
+<meta property="og:url" content="https://begoodmusic.vercel.app/faixalivre/">
+<meta property="og:image" content="https://begoodmusic.vercel.app/assets/img/faixalivre-icone.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/bmp-icone.png">
+<link rel="preload" href="../assets/fonts/archivo.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="../assets/fonts/inter-400.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"FaixaLivre","url":"https://begoodmusic.vercel.app/faixalivre/","description":"Ouça e organize sua coleção de músicas no Windows. Edite tags de uma faixa ou de um álbum inteiro, busque letras e exporte playlists.","operatingSystem":"Windows 10, Windows 11 (64 bits)","applicationCategory":"MultimediaApplication","image":"https://begoodmusic.vercel.app/assets/img/faixalivre-icone.png","downloadUrl":"https://github.com/robertobegood-jpg/FaixaLivre/releases/latest","license":"https://www.gnu.org/licenses/gpl-3.0.html","isAccessibleForFree":true,"inLanguage":"pt-BR","offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"},"author":{"@type":"Person","name":"Roberto Santos da Silva"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Como editar as tags de um álbum inteiro?","acceptedAnswer":{"@type":"Answer","text":"Abra um álbum da biblioteca local e use a edição de tags do álbum. Você pode preencher os campos manualmente ou buscar sugestões online e revisar antes de salvar."}},{"@type":"Question","name":"Posso usar o FaixaLivre sem instalar?","acceptedAnswer":{"@type":"Answer","text":"Sim. Extraia o ZIP em uma pasta com permissão de escrita e abra FaixaLivre.exe. O perfil fica na pasta da versão portátil."}},{"@type":"Question","name":"Como exportar uma playlist para pendrive?","acceptedAnswer":{"@type":"Answer","text":"Abra uma playlist local com arquivos disponíveis, escolha a opção de exportar e selecione o pendrive como destino."}}]}</script>
+</head>
+<body class="app-faixalivre">
+<a class="visually-hidden" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="wrap">
+    <a class="marca" href="../"><svg class="marca-sinal" viewBox="0 0 22 22" fill="none" aria-hidden="true"><rect x="2.5" y="2.5" width="17" height="17" stroke="currentColor"/><path d="M7 14v-3M10 15V7M13 13V9M16 14v-2" stroke="#E0A030" stroke-width="1.6" stroke-linecap="square"/></svg><span class="hud"><b>Begood</b> Music</span></a>
+    <nav class="nav" aria-label="Principal">
+      <a href="../#apps">Apps</a>
+      <a href="../#instalar">Instalar</a>
+      <a class="nav-extra" href="../#cafezinho">Cafezinho</a>
+    </nav>
+  </div>
+</header>
+<main id="conteudo">
+<section class="hero">
+  <canvas class="campo" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <a class="voltar hud" href="../"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg>Todos os apps</a>
+    <div class="app-hero">
+      <div>
+        <img class="app-icone app-icone-lg" src="../assets/img/faixalivre-icone.png" width="96" height="96" alt="Ícone do FaixaLivre">
+        <p class="hud"><span class="dot"></span>FaixaLivre · Player de música para PC</p>
+        <h1 class="display display-lg" style="font-size:clamp(40px,7.5vw,80px)">Sua biblioteca de <em>música</em> no Windows.</h1>
+        <p class="lead">Ouça e organize sua coleção de músicas no Windows. Edite tags de uma faixa ou de um álbum inteiro, busque letras e exporte playlists.</p>
+      </div>
+      <div class="baixar marcas" id="baixar"><span class="canto c1"></span><span class="canto c2"></span><span class="canto c3"></span><span class="canto c4"></span>
+        <div class="baixar-linha"><span class="hud">Versão</span><span data-repo="robertobegood-jpg/FaixaLivre" data-campo="versao">···</span></div>
+        <div class="baixar-linha"><span class="hud">Publicada</span><span data-repo="robertobegood-jpg/FaixaLivre" data-campo="data">···</span></div>
+        <div class="baixar-linha"><span class="hud">Tamanho do instalador</span><span data-repo="robertobegood-jpg/FaixaLivre" data-campo="tamanho">···</span></div>
+        <div class="baixar-linha"><span class="hud">Licença</span><span>GPL-3.0</span></div>
+        <a class="btn btn-solido btn-largo" href="https://github.com/robertobegood-jpg/FaixaLivre/releases/latest" data-repo="robertobegood-jpg/FaixaLivre" data-campo="baixar" rel="noopener"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 1.5v9M4 7l4 4 4-4M2 14.5h12"/></svg><span data-rotulo="Baixar instalador">Baixar instalador</span></a>
+        <a class="btn btn-largo" href="https://github.com/robertobegood-jpg/FaixaLivre/releases/latest" data-repo="robertobegood-jpg/FaixaLivre" data-campo="portatil" rel="noopener"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 1.5v9M4 7l4 4 4-4M2 14.5h12"/></svg><span data-rotulo="Baixar portátil (ZIP)">Baixar portátil (ZIP)</span></a>
+        <a class="btn btn-largo" href="https://github.com/robertobegood-jpg/FaixaLivre" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>Código no GitHub</a>
+        <p class="hud aviso-req">Windows 10 ou 11 · 64 bits · Grátis</p>
+        <p class="muted" style="font-size:14px;margin:12px 0 0">O instalador cria atalhos. A versão portátil abre da pasta extraída.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="secao">
+  <div class="wrap">
+    <div class="rotulo hud revela">01/Funções</div>
+    <div>
+      <div class="funcoes">
+        <div class="funcao revela"><span class="hud">01</span><h3 class="heading">Biblioteca local</h3><ul><li>Carregue a coleção pelo índice salvo ao abrir o app.</li></ul></div>
+        <div class="funcao revela"><span class="hud">02</span><h3 class="heading">Tags e letras</h3><ul><li>Edite as tags de uma faixa ou de um álbum inteiro.</li><li>Busque sugestões de tags no MusicBrainz e revise antes de salvar. Busque letras no LRCLIB.</li></ul></div>
+        <div class="funcao revela"><span class="hud">03</span><h3 class="heading">Exportar playlists</h3><ul><li>Copie músicas ou playlists existentes para uma pasta ou pendrive, com os arquivos organizados.</li><li>Para usar um celular, escolha um destino que o Windows abra como pasta ou copie a pasta exportada pelo Explorador.</li></ul></div>
+        <div class="funcao revela"><span class="hud">04</span><h3 class="heading">Atualizações</h3><ul><li>O FaixaLivre procura novas versões automaticamente. Você também pode conferir em Configurações.</li></ul></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="secao" id="instalar">
+  <div class="wrap">
+    <div class="rotulo hud revela">02/Como instalar</div>
+    <ol class="passos">
+    <li class="revela"><strong>Instalador</strong><p>Baixe o arquivo .exe e siga as etapas para instalar no seu usuário.</p></li>
+    <li class="revela"><strong>Versão portátil</strong><p>Baixe o ZIP, extraia a pasta inteira e abra FaixaLivre.exe. Escolha uma pasta com permissão de escrita para guardar as configurações.</p></li>
+    <li class="revela"><strong>Adicione suas músicas</strong><p>Escolha uma pasta de músicas para indexar. Na próxima abertura, a biblioteca carrega pelo índice salvo.</p></li>
+  </ol>
+
+    <p class="muted revela" style="margin-top:24px;max-width:46em"><strong style="color:var(--ink);font-weight:500">Atualizações:</strong> Se houver uma versão nova, use o instalador mais recente ou baixe o ZIP atualizado e mantenha a pasta <code>profile</code> da sua cópia portátil.</p>
+  </div>
+</section>
+
+<section class="secao">
+  <div class="wrap">
+    <div class="rotulo hud revela">03/Novidades</div>
+    <div class="duas">
+      <div class="revela">
+        <h2 class="display display-md secao-titulo">O que mudou na <em>última</em> versão.</h2>
+        <a class="btn" href="https://github.com/robertobegood-jpg/FaixaLivre/releases" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>Todas as versões</a>
+      </div>
+      <div class="notas revela" data-repo="robertobegood-jpg/FaixaLivre" data-campo="notas" aria-live="polite">
+        <div class="esqueleto" style="width:40%"></div><div class="esqueleto"></div><div class="esqueleto" style="width:85%"></div><div class="esqueleto" style="width:70%"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="secao">
+  <div class="wrap">
+    <div class="rotulo hud revela">04/Perguntas frequentes</div>
+    <div class="faq">
+      <details class="revela"><summary>Como editar as tags de um álbum inteiro?</summary><p>Abra um álbum da biblioteca local e use a edição de tags do álbum. Você pode preencher os campos manualmente ou buscar sugestões online e revisar antes de salvar.</p></details>
+      <details class="revela"><summary>Posso usar o FaixaLivre sem instalar?</summary><p>Sim. Extraia o ZIP em uma pasta com permissão de escrita e abra FaixaLivre.exe. O perfil fica na pasta da versão portátil.</p></details>
+      <details class="revela"><summary>Como exportar uma playlist para pendrive?</summary><p>Abra uma playlist local com arquivos disponíveis, escolha a opção de exportar e selecione o pendrive como destino.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="secao" id="privacidade">
+  <div class="wrap">
+    <div class="rotulo hud revela">05/Privacidade</div>
+    <div class="duas">
+      <div class="revela">
+        <h2 class="display display-md secao-titulo">Política de <em>privacidade</em>.</h2>
+        <ul class="lista-simples">
+          <li>A reprodução e a organização da biblioteca acontecem no computador.</li>
+          <li>A busca online consulta os dados da faixa no MusicBrainz ou no LRCLIB. A verificação de versões consulta o GitHub.</li>
+        </ul>
+      </div>
+      <div class="revela">
+        <table class="tabela">
+          <thead><tr><th>Requisito</th><th>Detalhe</th></tr></thead>
+          <tbody>
+            <tr><td>Sistema</td><td>Windows 10 ou 11, 64 bits</td></tr>
+          </tbody>
+        </table>
+        <p class="hud" style="margin:28px 0 0">Créditos</p>
+        <ul class="lista-simples">
+          <li>O código do FaixaLivre segue a licença <strong>GPL-3.0</strong>. Os avisos de licença acompanham os downloads.</li>
+        </ul>
+        <p class="muted" style="font-size:14px;margin-top:20px">Código aberto: dá para conferir tudo isso no <a href="https://github.com/robertobegood-jpg/FaixaLivre" rel="noopener">repositório no GitHub</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="secao" id="cafezinho">
+  <div class="wrap">
+    <div class="rotulo hud revela">06/Cafezinho</div>
+    <div class="duas">
+      <div class="revela">
+        <h2 class="display display-md secao-titulo">Ajudou no seu <em>som</em>?</h2>
+        <p class="lead">Os apps são gratuitos e vão continuar assim. Se algum faz parte do seu dia, dá para apoiar com um Pix de qualquer valor.</p>
+      </div>
+      <div class="marcas pix revela"><span class="canto c1"></span><span class="canto c2"></span><span class="canto c3"></span><span class="canto c4"></span>
+        <img class="pix-qr" src="../assets/img/qr-pix.svg" width="168" height="168" alt="QR Code do Pix">
+        <div>
+          <p class="hud">Chave Pix · e-mail</p>
+          <p style="margin:6px 0 0;font-weight:500;word-break:break-all">robertobegood+itau@gmail.com</p>
+          <p class="muted" style="margin:0;font-size:14px">Roberto Santos da Silva</p>
+          <code class="pix-codigo" id="pix">00020126630014br.gov.bcb.pix0128robertobegood+itau@gmail.com0209Cafezinho5204000053039865802BR5923Roberto Santos da Silva6009Sao Paulo62070503***63047463</code>
+          <button class="btn btn-solido btn-largo" type="button" data-copiar="#pix"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5" y="5" width="9" height="9"/><path d="M11 5V2H2v9h3"/></svg>Copiar Pix copia e cola</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="rodape">
+  <div class="wrap">
+    <div>
+      <p class="hud"><b>Roberto Santos da Silva</b></p>
+      <p class="muted" style="margin:6px 0 0;font-size:14px">Apps de música gratuitos, sem anúncios e de código aberto (GPL-3.0).</p>
+    </div>
+    <div class="rodape-links hud">
+      <a href="../music-player/">Begood Music Player</a>
+      <a href="../studio/">Begood Studio</a>
+      <a href="../split/">Begood Split</a>
+      <a href="../faixalivre/">FaixaLivre</a>
+      <a href="https://github.com/robertobegood-jpg" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/site.js?v=2" defer></script>
+<script src="../assets/js/campo.js" defer></script>
+</body>
+</html>
